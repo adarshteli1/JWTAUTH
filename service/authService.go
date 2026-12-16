@@ -65,7 +65,7 @@ func Signup(user models.User, SecretKey string) (models.SignupResponse, error) {
 
 	_, err = userCollection.InsertOne(ctx, user)
 	if err != nil {
-		return models.SignupResponse{}, errors.New("User was not created")
+		return models.SignupResponse{}, errors.New("user was not created")
 	}
 
 	userResponse := models.UserResponse{
@@ -100,7 +100,7 @@ func Login(user models.LoginRequest, SecretKey string) (models.LoginResponse, er
 	}).Decode(&foundUser)
 
 	if err != nil {
-		return models.LoginResponse{}, errors.New("Email or Password is Incorrect")
+		return models.LoginResponse{}, errors.New("email or Password is Incorrect")
 	}
 
 	passwordIsValid, msg := helpers.VerifyPassword(*foundUser.Password, *user.Password)
@@ -110,7 +110,7 @@ func Login(user models.LoginRequest, SecretKey string) (models.LoginResponse, er
 	}
 
 	if foundUser.Email == "" {
-		return models.LoginResponse{}, errors.New("User not found")
+		return models.LoginResponse{}, errors.New("user not found")
 	}
 
 	token, refreshToken, err := helpers.GenerateAllTokens(
@@ -127,7 +127,7 @@ func Login(user models.LoginRequest, SecretKey string) (models.LoginResponse, er
 	}
 
 	if err := helpers.UpdateAllTokens(refreshToken, foundUser.User_id); err != nil {
-		return models.LoginResponse{}, errors.New("Unable to Update Token")
+		return models.LoginResponse{}, errors.New("unable to Update Token")
 	}
 
 	return models.LoginResponse{

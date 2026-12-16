@@ -13,7 +13,7 @@ func CheckUserType(c *gin.Context, role string) (err error) {
 	err = nil
 
 	if userType != role {
-		err = errors.New("Unauthorized Access to this Resource")
+		err = errors.New("unauthorized Access to this Resource")
 		return err
 	}
 	return err
@@ -29,7 +29,7 @@ func MatchUserTypeToUid(c *gin.Context, userId string) (err error) {
 	if userType == "USER" && uid == userId {
 		return nil
 	}
-	return errors.New("Unauthorized to this resource")
+	return errors.New("unauthorized to this resource")
 
 }
 func HashPassword(password string) string {

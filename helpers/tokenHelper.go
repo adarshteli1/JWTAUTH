@@ -38,10 +38,10 @@ func ValidateToken(signedToken string, SecretKey string) (*SignedDetails, error)
 
 	claims, ok := token.Claims.(*SignedDetails)
 	if !ok {
-		return nil, errors.New("Invalid Token")
+		return nil, errors.New("invalid Token")
 	}
 	if !token.Valid {
-		return nil, errors.New("Invalid Token")
+		return nil, errors.New("invalid Token")
 	}
 
 	return claims, nil
