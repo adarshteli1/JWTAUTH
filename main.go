@@ -9,6 +9,8 @@ import (
 	"github.com/joho/godotenv"
 )
 
+const version = "1.0.0"
+
 func main() {
 
 	err := godotenv.Load(".env")
@@ -31,6 +33,11 @@ func main() {
 
 	routes.AuthRoutes(router, SecretKey)
 	routes.UserRoutes(router, SecretKey)
+	router.GET("/version", func(c *gin.Context) {
+		c.JSON(200, gin.H{
+			"version": version,
+		})
+	})
 
 	router.GET("/api-1", func(c *gin.Context) {
 		c.JSON(200, gin.H{"Sucess": "Access Gramted For api-1"})
