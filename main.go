@@ -14,7 +14,7 @@ func main() {
 	err := godotenv.Load(".env")
 
 	if err != nil {
-		log.Fatal("Error Loading the .env File")
+		log.Println("No .env file found, using system environment variables")
 	}
 
 	SecretKey := os.Getenv("SECRET_KEY")
